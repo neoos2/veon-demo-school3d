@@ -1,0 +1,198 @@
+---
+import Pic from "./Pic.astro";
+import Quote from "./Quote.astro";
+import { contacts } from "../data/site";
+
+// Scale marks: only the hours known from C-012 / C-008. Rendered via CSS attr() so the digits never run together in text.
+const morningMarks = [
+  { at: 0, v: "8:30" },
+  { at: 100, v: "16:00" },
+];
+const eveningMarks = [
+  { at: 0, v: "16:00" },
+  { at: 62.5, v: "18:30" },
+  { at: 100, v: "20:00" },
+];
+---
+<section id="day" class="day" aria-labelledby="day-title" data-rec="R-004,R-012">
+  <div class="band band--morning" data-band>
+    <div class="container band__grid">
+      <div class="scale" aria-hidden="true">
+        <div class="scale__track">
+          {morningMarks.map((m) => <span class="scale__mark" style={`top:${m.at}%`} data-v={m.v}></span>)}
+          <span class="scale__run"><span class="scale__dot"></span></span>
+        </div>
+      </div>
+
+      <div class="band__body">
+        <header class="day__head">
+          <h2 id="day-title" class="h2">Один день у Школі 3Д</h2>
+          <p class="lead">Що відбувається з дитиною від ранку до вечора: уроки, їжа, прогулянки, гуртки.</p>
+        </header>
+
+        <ol class="stops">
+          <li class="stop stop--split" data-reveal>
+            <div>
+              <p class="stop__time"><time datetime="08:30">8:30</time></p>
+              <h3 class="stop__title">Початок уроків</h3>
+              <p class="stop__text">Однаково для всіх ступенів, від нульового класу до старшої ланки. Територія школи закрита, на вході охорона.</p>
+            </div>
+            <figure class="stop__pic">
+              <Pic name="day-lessons" widths={[640, 960, 1280]} ratio={[3, 2]} sizes="(min-width: 64rem) 30vw, 100vw"
+                alt="Учні сидять на килимі класу й разом збирають електричне коло з набору-конструктора" />
+            </figure>
+          </li>
+
+          <li class="stop stop--split" data-reveal>
+            <div>
+              <h3 class="stop__title">Уроки</h3>
+              <p class="stop__text">Державна програма НУШ, посилена STEAM, поглибленою англійською та soft skills. У класі до 16 учнів.</p>
+            </div>
+            <Quote author="Julia Hudz">Коли йшов у 1 клас не вмів читати і писати, навчився протягом першого семестру.</Quote>
+          </li>
+
+          <li class="stop stop--split" data-reveal>
+            <div>
+              <h3 class="stop__title">Харчування</h3>
+              <p class="stop__text">Харчування 4-разове: дитина їсть у школі протягом усього дня.</p>
+            </div>
+            <figure class="stop__pic">
+              <Pic name="day-kitchen" widths={[480, 960]} ratio={[3, 2]} sizes="(min-width: 64rem) 26vw, 100vw"
+                alt="Діти в помаранчевих кухарських ковпаках і фартухах разом готують страву" />
+            </figure>
+          </li>
+
+          <li class="stop stop--split stop--flip" data-reveal>
+            <div>
+              <h3 class="stop__title">Прогулянки й територія</h3>
+              <p class="stop__text">Охорона й відеоспостереження на закритій території. Є медсупровід і укриття.</p>
+              <Quote author="Andrew Bahrii">Територія велика, зелена і з постійними вдосконаленнями!</Quote>
+            </div>
+            <figure class="stop__pic">
+              <Pic name="day-yard" widths={[480, 960]} ratio={[3, 2]} sizes="(min-width: 64rem) 26vw, 100vw"
+                alt="Діти з вихователькою грають з обручем на зеленій галявині шкільної території" />
+            </figure>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="band band--evening on-dark" data-band data-sky>
+    <div class="band__sky" aria-hidden="true"></div>
+    <div class="container band__grid">
+      <div class="scale" aria-hidden="true">
+        <div class="scale__track">
+          {eveningMarks.map((m) => <span class="scale__mark" style={`top:${m.at}%`} data-v={m.v}></span>)}
+          <span class="scale__run"><span class="scale__dot"></span></span>
+        </div>
+      </div>
+
+      <div class="band__body">
+        <ol class="stops">
+          <li class="stop stop--split">
+            <div>
+              <p class="stop__time"><time datetime="16:00">16:00</time></p>
+              <h3 class="stop__title">Уроки завершено, починаються студії 5С</h3>
+              <p class="stop__text">П’ять напрямів після уроків: спорт, творчість, IT, інтелектуальні заняття й мови. Студії працюють до восьмої вечора.</p>
+            </div>
+            <figure class="stop__pic stop__pic--tall">
+              <Pic name="day-studio" widths={[480, 720, 960]} ratio={[4, 5]} sizes="(min-width: 64rem) 24vw, 100vw"
+                alt="Двоє учнів з’єднують дротами фігурки з пластиліну на заняті студії" />
+            </figure>
+          </li>
+
+          <li class="stop stop--half">
+            <p class="stop__time"><time datetime="18:30">18:30</time></p>
+            <h3 class="stop__title">Продовжений день для початкової ланки</h3>
+            <p class="stop__text">Учні початкової ланки можуть залишатися в школі до пів на сьому вечора.</p>
+          </li>
+
+          <li class="stop stop--half">
+            <p class="stop__time"><time datetime="20:00">20:00</time></p>
+            <h3 class="stop__title">Студії завершуються</h3>
+            <p class="stop__text">Шкільний день закінчено. Наступного ранку все починається знову.</p>
+          </li>
+        </ol>
+
+        <p class="callrow">
+          <span>Розпитати про режим дня для вашої дитини:</span>
+          <a href={contacts.phoneHref} data-rec="R-003">Тел.: {contacts.phoneText}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .band { position: relative; padding-block: var(--section-y); }
+  .band--morning { background: var(--color-morning); }
+  .band--evening { background: var(--color-evening); }
+  .band__sky { position: absolute; inset: 0; background: var(--color-evening); }
+  .band__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .band__body { min-width: 0; }
+
+  .day__head { margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem); }
+
+  /* Sticky day scale (desktop only) */
+  .scale { display: none; }
+  .scale__track { position: relative; height: min(62vh, 520px); margin-left: 4.5rem; }
+  .scale__track::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; border-radius: 4px; background: var(--color-d-good); }
+  .band--evening .scale__track::before { background: var(--color-on-dark-muted); }
+  .scale__mark { position: absolute; left: -9px; width: 24px; height: 8px; margin-top: -4px; border-radius: 4px; background: currentColor; }
+  .scale__mark::after {
+    content: attr(data-v); position: absolute; right: calc(100% + 10px); top: 50%; transform: translateY(-50%);
+    font-family: var(--font-display); font-weight: 700; font-size: var(--fs-28); line-height: 1; white-space: nowrap;
+  }
+  .scale__run { position: absolute; left: 0; top: 0; width: 0; height: 100%; transform: translateY(-100%); }
+  .scale__dot { position: absolute; left: -9px; bottom: -12px; width: 24px; height: 24px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 4px var(--color-bg); }
+  .band--evening .scale__dot { background: var(--color-on-dark); box-shadow: 0 0 0 4px var(--color-evening); }
+
+  /* Stops */
+  .stops { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(3rem, 2rem + 3vw, 5rem); }
+  .stop { display: grid; gap: .75rem; max-width: 46rem; }
+  .stop--wide { max-width: none; }
+  .stop__time { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-72); line-height: .9; }
+  .stop__title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-44); line-height: 1.05; }
+  .stop__text { margin: 0; max-width: 40ch; font-size: var(--fs-18); color: var(--color-text-muted); }
+  .on-dark .stop__text { color: var(--color-on-dark-muted); }
+  .stop__pic { margin: .75rem 0 .5rem; min-width: 0; }
+  .stop__pic :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+  .stop__pic--tall :global(img) { aspect-ratio: 4 / 5; }
+  .stop :global(.quote) { margin-top: .75rem; max-width: 36rem; }
+  .on-dark :global(.quote) { --quote-muted: var(--color-on-dark-muted); --quote-rule: var(--color-accent); }
+
+  @media (min-width: 45rem) {
+    .stop--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; column-gap: 2.5rem; max-width: none; }
+    .stop--split .stop__pic { margin: 0; }
+    .stop--flip > div { order: 2; }
+    .stops:has(.stop--half) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.5rem; }
+    .stops:has(.stop--half) > .stop:not(.stop--half) { grid-column: 1 / -1; }
+    .stop--half .stop__text { max-width: 30ch; }
+  }
+  @media (min-width: 64rem) {
+    .band__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; }
+    .scale { display: block; grid-column: 1 / span 2; }
+    .scale__track { position: sticky; top: calc(var(--header-h) + 3rem); }
+    .band__body { grid-column: 4 / -1; }
+  }
+
+  /* Motion 2: the marker follows the scroll through the band (scroll-driven, no JS). */
+  .band { view-timeline-name: --band; }
+  .scale__dot { opacity: 1; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+      .scale__run { animation: run linear both; animation-timeline: --band; animation-range: contain 0% contain 100%; }
+      @keyframes run { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+    }
+  }
+
+  /* Motion 3: evening comes in. The sky (child) is clipped, never the observed band. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .band--evening { background: var(--color-morning); }
+    :global(.js) .band--evening:not(.is-visible) .band__sky { clip-path: inset(100% 0 0 0); }
+    :global(.js) .band--evening .band__sky { clip-path: inset(0 0 0 0); transition: clip-path 700ms var(--ease-out); }
+    :global(.js) .band--evening:not(.is-visible) .band__grid { opacity: 0; }
+    :global(.js) .band--evening .band__grid { transition: opacity 400ms var(--ease-out) 350ms; }
+  }
+</style>

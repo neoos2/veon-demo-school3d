@@ -1,0 +1,16 @@
+---
+// A parent's review from Google, as live text with name and source (C-031…C-033).
+interface Props { author: string; class?: string; }
+const { author, class: cls } = Astro.props;
+---
+<figure class:list={["quote", cls]} data-rec="R-007,W-R010,S-R009,GA-R005,MA-R007">
+  <blockquote><p><slot /></p></blockquote>
+  <figcaption><span class="quote__author">{author}</span>, відгук у Google</figcaption>
+</figure>
+<style>
+  .quote { margin: 0; padding-top: 1rem; border-top: 2px solid var(--quote-rule, var(--color-d-good)); }
+  blockquote { margin: 0; }
+  blockquote p { margin: 0; font-size: var(--fs-22); line-height: 1.4; font-weight: 600; }
+  figcaption { margin-top: .5rem; font-size: var(--fs-16); color: var(--quote-muted, var(--color-text-muted)); }
+  .quote__author { font-weight: 700; color: inherit; }
+</style>

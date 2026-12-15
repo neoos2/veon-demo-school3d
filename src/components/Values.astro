@@ -1,0 +1,90 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Quote from "./Quote.astro";
+import { contacts, SOON } from "../data/site";
+---
+<section id="values" class="section values" aria-labelledby="values-title" data-rec="R-006">
+  <div class="container">
+    <div class="values__head">
+      <h2 id="values-title" class="h2">Добро, Довіра, Досягнення</h2>
+      <p class="lead">Три «Д» у назві школи означають три цінності. Під кожною стоїть те, що батьки бачать щодня.</p>
+    </div>
+
+    <div class="values__cols">
+      <article class="value value--good" data-reveal>
+        <p class="value__letter" aria-hidden="true">Д</p>
+        <h3 class="value__word">Добро</h3>
+        <ul class="value__facts">
+          <li>Класи до 16 учнів.</li>
+          <li>Сторінка школи у Facebook так і називається: «Школа Дружня До Дитини».</li>
+        </ul>
+        <Quote author="Natali Mara">Тут дитина вчиться мислити і не боїться висловлювати свої думки, бо нема авторитарного стилю навчання.</Quote>
+      </article>
+
+      <article class="value value--trust" data-reveal style="--reveal-delay:60ms">
+        <p class="value__letter" aria-hidden="true">Д</p>
+        <h3 class="value__word">Довіра</h3>
+        <ul class="value__facts">
+          <li>Закрита територія, охорона й відеоспостереження.</li>
+          <li>Медсупровід і укриття.</li>
+          <li>Шкільний застосунок для батьків.</li>
+        </ul>
+        <p class="value__proof" data-rec="R-007,W-R010,S-R009,GA-R005,MA-R007">
+          <span class="value__big">92 %</span>
+          <span>рекомендують школу у Facebook (34 відгуки).</span>
+        </p>
+      </article>
+
+      <article class="value value--achieve" data-reveal style="--reveal-delay:120ms">
+        <p class="value__letter" aria-hidden="true">Д</p>
+        <h3 class="value__word">Досягнення</h3>
+        <ul class="value__facts">
+          <li>Учні беруть участь у конкурсах Кенгуру, iTalant, StopFake та інших.</li>
+          <li>Проєктна діяльність: проєкти на основі життєвої практики.</li>
+          <li>Програма початкової ланки посилена STEAM та англійською.</li>
+        </ul>
+        <Quote author="Julia Hudz">Школа дійсно дружня до дитини – дитина з радістю відвідує школу</Quote>
+      </article>
+    </div>
+
+    <div class="values__more">
+      <p class="values__soon"><FutureLink note={SOON}>Команда школи</FutureLink> <FutureLink note={SOON}>Тур школою</FutureLink></p>
+      <p class="callrow">
+        <span>Залишилися запитання про школу? Зателефонуйте:</span>
+        <a href={contacts.phoneHref} data-rec="R-003">Тел.: {contacts.phoneText}</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .values__head { display: grid; gap: .5rem; margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); }
+  .values__cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
+  .value { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+  .value__letter {
+    margin: 0; display: grid; place-items: center start; height: 96px; padding-inline: 1.25rem; border-radius: var(--radius);
+    background: var(--tone); color: var(--color-text);
+    font-family: var(--font-display); font-weight: 700; font-size: 5.5rem; line-height: 1;
+  }
+  .value--good { --tone: var(--color-d-good); }
+  .value--trust { --tone: var(--color-d-trust); }
+  .value--achieve { --tone: var(--color-d-achieve); }
+  .value__word { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-44); line-height: 1; }
+  .value__facts { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; color: var(--color-text-muted); }
+  .value__facts li { padding-top: .5rem; border-top: 1px solid var(--color-line); }
+  .value__proof { margin: .5rem 0 0; display: grid; gap: .25rem; font-size: var(--fs-18); }
+  .value__big { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-72); line-height: .9; }
+  .value :global(.quote) { --quote-rule: var(--tone); margin-top: .5rem; }
+  .value :global(.quote blockquote p) { font-size: var(--fs-18); }
+  .values__soon { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: clamp(2.5rem, 2rem + 2vw, 4rem) 0 0; }
+  .values__more .callrow { margin-top: 1.5rem; }
+
+  @media (min-width: 45rem) {
+    .values__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; }
+    .value__letter { height: auto; aspect-ratio: 4 / 3; place-items: center; font-size: clamp(7rem, 4rem + 6vw, 11rem); }
+  }
+  @media (min-width: 64rem) {
+    .values__head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: 1.5rem; }
+    .value__letter { aspect-ratio: auto; height: 220px; }
+  }
+</style>

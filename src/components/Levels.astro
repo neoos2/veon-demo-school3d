@@ -1,0 +1,85 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { SOON } from "../data/site";
+
+// Levels from company.business_lines; regime from C-012, programme from C-002, C-011, C-018.
+const levels = [
+  {
+    grade: "0", tone: "night", title: "Нульовий клас", name: "",
+    facts: ["Підготовка до навчання.", "Частина початкової ланки школи."],
+    link: "Про нульовий клас",
+  },
+  {
+    grade: "1–4", tone: "good", title: "Початкова ланка", name: "Дослідники",
+    facts: ["НУШ, посилена STEAM, англійською та soft skills.", "Класи до 16 учнів.", "Продовжений день до 18:30."],
+    link: "Про початкову ланку",
+  },
+  {
+    grade: "5–9", tone: "trust", title: "Середня ланка", name: "Винахідники",
+    facts: ["Поглиблена англійська й IT.", "Проєктна діяльність: учень-дослідник.", "Фірмові зелено-білі бомбери."],
+    link: "Про середню ланку",
+  },
+  {
+    grade: "10–12", tone: "achieve", title: "Старша ланка", name: "",
+    facts: ["Профільні напрями: філологія, ІТ, фізмат, біохім, мистецький.", "Уроки з 8:30 до 16:00."],
+    link: "Про старшу ланку",
+  },
+];
+---
+<section id="levels" class="section levels" aria-labelledby="levels-title" data-rec="R-005">
+  <div class="container">
+    <div class="levels__head">
+      <h2 id="levels-title" class="h2">Класи</h2>
+      <p class="lead">Чотири ступені в одній школі: від підготовки до навчання до старшої ланки.</p>
+    </div>
+    <ol class="levels__row">
+      {levels.map((l, i) => (
+        <li class={`level level--${l.tone}`} data-reveal style={`--reveal-delay:${i * 60}ms`}>
+          <span class="level__plate" aria-hidden="true"></span>
+          <p class="level__grade" aria-hidden="true">{l.grade}</p>
+          <h3 class="level__title">
+            {l.title}{l.name && <span class="level__name">«{l.name}»</span>}
+            <span class="visually-hidden">, {l.grade === "0" ? "0 клас" : `${l.grade} класи`}</span>
+          </h3>
+          <ul class="level__facts">
+            {l.facts.map((f) => <li>{f}</li>)}
+          </ul>
+          <p class="level__more"><FutureLink note={SOON}>{l.link}</FutureLink></p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .levels__head { display: grid; gap: .5rem; margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem); }
+  .levels__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .level { position: relative; display: flex; flex-direction: column; gap: .75rem; padding-top: 1.75rem; min-width: 0; }
+  .level__plate {
+    position: absolute; left: 0; right: 0; top: 0; height: 10px; border-radius: 5px;
+    background: var(--plate); transform-origin: 50% 0; transition: transform 200ms var(--ease-out);
+  }
+  .level:hover .level__plate, .level:focus-within .level__plate { transform: scaleY(1.8); }
+  .level--night { --plate: var(--color-evening); }
+  .level--good { --plate: var(--color-d-good); }
+  .level--trust { --plate: var(--color-d-trust); }
+  .level--achieve { --plate: var(--color-d-achieve); }
+  .level__grade {
+    margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-grade);
+    line-height: .85; letter-spacing: 0; white-space: nowrap;
+  }
+  .level__title { font-family: var(--font-body); font-weight: 700; font-size: var(--fs-22); line-height: 1.25; }
+  .level__name { display: block; font-weight: 400; color: var(--color-text-muted); }
+  .level__facts { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; font-size: var(--fs-16); color: var(--color-text-muted); }
+  .level__facts li { padding-top: .5rem; border-top: 1px solid var(--color-line); }
+  .level__more { margin: auto 0 0; padding-top: .75rem; font-size: var(--fs-16); }
+
+  @media (min-width: 45rem) {
+    .levels__row { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+  }
+  @media (min-width: 64rem) {
+    .levels__head { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; column-gap: 1.5rem; }
+    .levels__row { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3.4fr); column-gap: 2rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .level__plate { transition: none; } .level:hover .level__plate { transform: none; } }
+</style>

@@ -1,0 +1,53 @@
+/* Hallmark · shape: day-timeline (schedule-led single page) · genre: editorial · theme: custom · job: join · idea: "Сторінка — це один день у Школі 3Д: від 8:30 до 20:00 розклад веде батьків згори донизу, а фон темнішає від ранку до вечора" · vibe: "ясний ранок, теплий вечір, спокійна турбота"
+ * paper: #FFFFFF · accent: #E18C44 · display: Yanone Kaffeesatz · body: Ysabeau Infant · hero: H1 у три рядки ліворуч, кадр лабораторії праворуч, під ними шкала дня 8:30 / 16:00 / 20:00 на всю ширину · nav: світла липка шапка, 5 якорів + 2 майбутні розділи + телефон · footer: нічний синій, контакти й службові посилання, без вордмарка · imagery: client photos · signature: розклад дня з реальними годинами, фон від ранкового блакитного до вечірнього синього
+ * axes: white/Yanone Kaffeesatz/#E18C44 · surface: absolute · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, the IT Lab video frame from the concept is not available, the lab portrait of a pupil carries the hero instead */
+/* Hallmark · waive 7b · --color-bg #FFFFFF and --color-on-dark #FFFFFF · the approved concept (design/concept.md §5 Look) sets pure white as the morning paper and the text on the evening navy; the tinted morning surface is #EEF6FE */
+/* Hallmark · waive 44c · hero text column ends about 350px before the photo at 1440 · the approved concept (design/concept.md §5, first screen) fixes H1 in three lines on the left, one portrait frame on the right and the day line across the full container under both; the open field above the 8:30 to 16:00 segment is the morning of the day line */
+/* Client design tokens: from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* paper and surfaces: the page follows the sun */
+  --color-bg: #FFFFFF;
+  --color-morning: #EEF6FE;
+  --color-evening: #192675;
+  --color-night: #121A57;
+  /* text */
+  --color-text: #192675;
+  --color-text-muted: #4A5285;
+  --color-on-dark: #FFFFFF;
+  --color-on-dark-muted: #C9D0F2;
+  /* action and the three D code (fills only, navy text on top) */
+  --color-accent: #E18C44;
+  --color-on-accent: #192675;
+  --color-accent-ink: #192675;
+  --color-d-good: #73BBFB;
+  --color-d-trust: #99C45A;
+  --color-d-achieve: #E18C44;
+  --color-line: #C9D0F2;
+  --color-focus: #192675;
+  --color-focus-dark: #E18C44;
+
+  --font-display: "Yanone Kaffeesatz", "Arial Narrow", sans-serif;
+  --font-body: "Ysabeau Infant", "Trebuchet MS", sans-serif;
+
+  /* type scale ≈1.25 from 18 */
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-22: 1.375rem;
+  --fs-28: 1.75rem;
+  --fs-44: clamp(2.25rem, 1.6rem + 2.4vw, 2.75rem);
+  --fs-72: clamp(3rem, 2rem + 3.6vw, 4.5rem);
+  --fs-h1: clamp(3.25rem, 1.9rem + 5.4vw, 6.5rem);
+  --fs-hour: clamp(3rem, 1.2rem + 5.6vw, 7.5rem);
+  --fs-grade: clamp(5rem, 3rem + 6vw, 9.5rem);
+
+  --radius: 12px;
+  --radius-s: 6px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 400ms;
+  --space: clamp(1.5rem, 0.2rem + 4.2vw, 5rem);
+  --container: 1280px;
+  --section-y: clamp(4rem, 2.6rem + 5.4vw, 8rem);
+  --header-h: 72px;
+}

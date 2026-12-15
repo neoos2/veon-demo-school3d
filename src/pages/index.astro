@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Day from "../components/Day.astro";
+import Levels from "../components/Levels.astro";
+import Values from "../components/Values.astro";
+import Beyond from "../components/Beyond.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import { contacts } from "../data/site";
+import "../styles/site.css";
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+const title = "Школа 3Д — приватна школа повного дня у Львові, 0–4, 5–9, 10–12 класи";
+const description = "Навчання 8:30–16:00, студії 5С до 20:00, 4-разове харчування, закрита територія. Вступ на 2026/2027 відкрито. вул. Довженка, 12.";
+// Schema.org School (R-009): only facts from veon/client.json; no rating markup.
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "School",
+  name: "Школа 3Д",
+  description: "Приватна школа повного дня у Львові: нульовий клас, початкова, середня і старша ланка; студії 5С, табори, суботня онлайн-програма.",
+  foundingDate: "2018",
+  image: B + "img/hero-lab-960.webp",
+  logo: B + "img/logo-color.png",
+  telephone: "+380973371323",
+  email: contacts.email,
+  address: { "@type": "PostalAddress", streetAddress: "вул. Олександра Довженка, 12", addressLocality: "Львів", addressCountry: "UA" },
+  sameAs: [contacts.instagram, contacts.facebook],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" data-rec="R-009,SE-R002,SE-R004,S-R010" set:html={JSON.stringify(schema)} />
+  <Header slot="header" />
+  <Hero />
+  <Day />
+  <Levels />
+  <Values />
+  <Beyond />
+  <Contacts />
+  <Footer slot="footer" />
+</Base>

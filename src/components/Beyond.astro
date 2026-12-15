@@ -1,0 +1,62 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Pic from "./Pic.astro";
+import { SOON } from "../data/site";
+
+// C-008 studios, C-009 camps, C-007 Saturday online, C-010 projects, C-011 IT.
+const items = [
+  { title: "Студії 5С", who: "Після уроків, з 16:00 до 20:00", text: "Спорт, творчість, IT, інтелектуальні заняття й мови.", link: "Про студії 5С" },
+  { title: "Табори", who: "Літні та тематичні", text: "З 10:00 до 18:00, харчування 2-разове. Програми «Спортивна математика», «Пірати», «Навколосвітня подорож». Найближчий: Christmas Camp, 28–31 грудня.", link: "Про табори" },
+  { title: "Суботня онлайн-програма", who: "Для 1–9 класів, зокрема для дітей з інших міст і країн", text: "Щосуботи чотири уроки по 30 хвилин: математика, українська, природознавство, мистецтво.", link: "Про суботню програму" },
+  { title: "Проєктна діяльність", who: "Учень-дослідник", text: "Проєкти на основі життєвої практики.", link: "Про проєкти" },
+  { title: "Інформаційні технології", who: "IT у школі", text: "Участь у конкурсах Кенгуру, iTalant, StopFake. ІТ серед профільних напрямів старших класів.", link: "Про IT" },
+];
+---
+<section id="beyond" class="section beyond" aria-labelledby="beyond-title" data-rec="R-013">
+  <div class="container">
+    <div class="beyond__head">
+      <div>
+        <h2 id="beyond-title" class="h2">Поза розкладом</h2>
+        <p class="lead">Студії, табори й онлайн-навчання для тих, кому потрібно більше, ніж уроки, або хто живе не у Львові.</p>
+      </div>
+      <figure class="beyond__pic">
+        <Pic name="beyond-robotics" widths={[800, 1280, 1920]} ratio={[3, 2]} sizes="(min-width: 64rem) 50vw, 100vw"
+          alt="Двоє хлопців на підлозі класу збирають робота з деталей конструктора за схемою" />
+      </figure>
+    </div>
+
+    <ul class="index">
+      {items.map((it) => (
+        <li class="index__row">
+          <h3 class="index__title">{it.title}</h3>
+          <p class="index__who">{it.who}</p>
+          <p class="index__text">{it.text}</p>
+          <p class="index__more"><FutureLink note={SOON}>{it.link}</FutureLink></p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .beyond__head { display: grid; gap: 2rem; margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem); }
+  .beyond__pic { margin: 0; min-width: 0; }
+  .beyond__pic :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+  .index { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 3rem; border-top: 2px solid var(--color-text); }
+  .index__row { display: grid; gap: .35rem; padding-block: 1.5rem; border-bottom: 1px solid var(--color-line); min-width: 0; }
+  .index__title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-28); line-height: 1.1; }
+  .index__who { margin: 0; font-weight: 700; font-size: var(--fs-16); }
+  .index__text { margin: 0; font-size: var(--fs-16); color: var(--color-text-muted); max-width: 46ch; }
+  .index__more { margin: .25rem 0 0; font-size: var(--fs-16); }
+
+  @media (min-width: 45rem) {
+    .index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .index__row:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+  @media (min-width: 64rem) {
+    .beyond__head { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 1.5rem; align-items: end; justify-content: space-between; }
+    .beyond__pic { grid-column: 2; }
+    .index { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2.5rem; }
+    .index__row:last-child:nth-child(odd) { grid-column: auto; }
+  }
+</style>

@@ -1,0 +1,123 @@
+---
+import FutureLink from "./FutureLink.astro";
+import PhoneIcon from "./PhoneIcon.astro";
+import { contacts, nav, futureNav, SOON } from "../data/site";
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+---
+<header class="site-header" data-header data-rec="R-003,R-011,W-R011,W-R005">
+  <div class="container site-header__in">
+    <a class="brand" href="#top" aria-label="Школа 3Д, на початок сторінки">
+      <img src={B + "img/logo-color.png"} width="100" height="56" alt="Школа 3Д" />
+    </a>
+    <nav class="nav" aria-label="Основна навігація">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        {futureNav.map((f) => <li><FutureLink note={SOON}>{f}</FutureLink></li>)}
+      </ul>
+    </nav>
+    <a class="hphone" href={contacts.phoneHref} data-rec="R-003">
+      <span class="hphone__label">Тел.:</span>
+      <span class="hphone__num">{contacts.phoneText}</span>
+    </a>
+    <a class="iconbtn" href={contacts.phoneHref} aria-label={"Подзвонити: " + contacts.phoneText} data-rec="R-003">
+      <PhoneIcon size={22} />
+    </a>
+    <button class="menubtn" type="button" popovertarget="menu" aria-controls="menu" aria-expanded="false" data-menu-btn>
+      Меню
+    </button>
+  </div>
+  <div id="menu" class="menu" popover data-menu>
+    <div class="menu__top">
+      <img src={B + "img/logo-color.png"} width="100" height="56" alt="" />
+      <button class="menubtn" type="button" popovertarget="menu" popovertargetaction="hide">Закрити</button>
+    </div>
+    <nav aria-label="Меню">
+      <ul class="menu__list">
+        {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+        {futureNav.map((f) => <li><FutureLink note={SOON}>{f}</FutureLink></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn--primary menu__call" href={contacts.phoneHref}>
+      <PhoneIcon /> <span>Тел.: {contacts.phoneText}</span>
+    </a>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+  const btn = document.querySelector<HTMLButtonElement>("[data-menu-btn]");
+  if (menu && btn) {
+    menu.addEventListener("toggle", (e) => {
+      const open = (e as ToggleEvent).newState === "open";
+      btn.setAttribute("aria-expanded", String(open));
+      if (!open) btn.focus();
+    });
+    menu.querySelectorAll("[data-menu-link]").forEach((a) =>
+      a.addEventListener("click", () => menu.hidePopover())
+    );
+  }
+  if (header) {
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50; background: var(--color-bg);
+    box-shadow: 0 1px 0 transparent; transition: box-shadow 200ms var(--ease-out);
+  }
+  .site-header:global(.is-scrolled) { box-shadow: 0 1px 0 var(--color-line); }
+  .site-header__in { display: flex; align-items: center; gap: 1rem; min-height: var(--header-h); }
+  .brand { display: inline-flex; flex: none; border-radius: var(--radius-s); }
+  .brand img { width: 64px; height: auto; }
+  .nav { display: none; margin-left: auto; }
+  .nav ul { display: flex; align-items: center; gap: .25rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+  .nav a { font-size: var(--fs-16); font-weight: 600; text-decoration: none; padding: .5rem 0; background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 100% 2px no-repeat; background-size: 0 2px; transition: background-size 200ms var(--ease-out); }
+  .nav a:hover { background-size: 100% 2px; }
+  .nav :global(.future-link) { font-size: var(--fs-16); color: var(--color-text-muted); }
+  .hphone { display: none; flex: none; align-items: baseline; gap: .35rem; text-decoration: none; font-weight: 700; font-size: var(--fs-18); padding: .5rem 0; }
+  .hphone__label { font-weight: 600; color: var(--color-text-muted); }
+  .hphone:hover .hphone__num { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .iconbtn {
+    margin-left: auto; display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none;
+    border-radius: var(--radius); background: var(--color-accent); color: var(--color-on-accent);
+    transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+  }
+  .iconbtn:hover { background: var(--color-text); color: var(--color-on-dark); }
+  .menubtn {
+    min-height: 44px; padding: .5rem 1rem; border-radius: var(--radius); flex: none;
+    border: 2px solid var(--color-text); background: var(--color-bg); color: var(--color-text);
+    font: 700 var(--fs-16)/1 var(--font-body); cursor: pointer;
+    transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+  }
+  .menubtn:hover { background: var(--color-text); color: var(--color-on-dark); }
+  .menu {
+    inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0;
+    padding: 1rem var(--space) 2rem; background: var(--color-morning); color: var(--color-text);
+    overflow-y: auto;
+  }
+  .menu:popover-open { display: flex; flex-direction: column; gap: 2rem; }
+  .menu__top { display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
+  .menu__top img { width: 64px; height: auto; }
+  .menu__list { margin: 0; padding: 0; list-style: none; display: grid; gap: .25rem; }
+  .menu__list a, .menu__list :global(.future-link) {
+    display: inline-flex; min-height: 48px; align-items: center;
+    font-family: var(--font-display); font-weight: 600; font-size: var(--fs-44); line-height: 1.1; text-decoration: none;
+  }
+  .menu__list :global(.future-link) { color: var(--color-text-muted); text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .menu__list a:hover { color: var(--color-text-muted); }
+  .menu__call { align-self: flex-start; }
+  @media (min-width: 30rem) { .brand img { width: 72px; } }
+  @media (min-width: 75rem) {
+    .nav { display: block; }
+    .hphone { display: inline-flex; }
+    .iconbtn, .menubtn { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu:popover-open { animation: menu-in 240ms var(--ease-out); }
+    @keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  }
+</style>

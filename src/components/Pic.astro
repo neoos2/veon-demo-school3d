@@ -1,0 +1,25 @@
+---
+// Client photo: WebP srcset from public/img, fixed width/height (no layout shift).
+interface Props {
+  name: string; widths: number[]; ratio: [number, number]; alt: string; sizes: string;
+  eager?: boolean; class?: string; rec?: string;
+}
+const { name, widths, ratio, alt, sizes, eager = false, class: cls, rec = "R-010,W-R004" } = Astro.props;
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+const max = Math.max(...widths);
+const srcset = widths.map((w) => `${B}img/${name}-${w}.webp ${w}w`).join(", ");
+const h = Math.round((max * ratio[1]) / ratio[0]);
+---
+<img
+  class={cls}
+  src={`${B}img/${name}-${max}.webp`}
+  srcset={srcset}
+  sizes={sizes}
+  width={max}
+  height={h}
+  alt={alt}
+  loading={eager ? "eager" : "lazy"}
+  decoding={eager ? "sync" : "async"}
+  fetchpriority={eager ? "high" : "auto"}
+  data-rec={rec}
+/>
